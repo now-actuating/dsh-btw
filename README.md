@@ -8,9 +8,14 @@
 
 本项目是非官方社区插件，与 Anthropic、Claude Code 或 DeepSeek AI 没有关联。
 
-## Fork 维护
+## Fork modifications
 
-合并上游改动后，必须从仓库根目录运行 `node scripts/check-install-safety.mjs`（Node.js 22），并确认已提交的部署内容通过检查。
+- **Feature change**: A bare `/btw` reopens the last successful answer from page memory without a model request; up to 10 sessions keep their BTW controller in LRU order so answers survive session navigation, and archival, removal, or catalog disappearance clears them. Why: re-open an answer without asking again or paying for another request.
+- **Feature change**: The answer panel shows provider-reported cached input tokens and their share of input, and reports "not reported" when telemetry is missing. Why: make real cache hits visible without treating a configured cache strategy as proof of a hit.
+- **Feature change**: On `openai-codex`, BTW sends nothing unless the active Codex subscription transport is verifiably SSE. Why: WebSocket mode shares continuation state with the main session, so BTW must not touch it.
+- **Feature change**: The default sidechain mode is `none` instead of upstream's `private-jsonl`, so BTW questions, context snapshots, and answers are not saved. Why: keep side questions private on this deployment.
+- **Problem fix**: On `openai-codex`, BTW used an isolated pi-ai delegate that bypassed the subscription's registered adapter (auth and wrappers) and the parent's cache identity; it now uses the registered adapter with the parent session ID. Why: keep subscription auth and prompt-cache affinity with the main session.
+- **Problem fix**: An outside click or Esc/Enter/Space on the panel aborted an in-flight BTW request; while a request runs, only the explicit Cancel button cancels it. Why: prevent accidental cancellation.
 
 ## `/btw` 是做什么的？
 

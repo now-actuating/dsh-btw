@@ -1,6 +1,6 @@
 {
   "name": "dsh-btw",
-  "version": "0.4.0+mod.8",
+  "version": "0.4.0+mod.9",
   "description": "Transient /btw side questions for DeepSeek Harness: immediate while the main agent is busy, context-sharing, tool-free, one-shot, cache-aware, and invisible to the main session catalog.",
   "keywords": [
     "deepseek-harness",
@@ -36,12 +36,12 @@
       "patch": "./cordis.patch.yml"
     },
     "versioning": {
-      "kind": "fork",
+      "kind": "forked",
       "repository": "https://github.com/now-actuating/dsh-btw.git",
       "upstreamRepository": "https://github.com/iyllyt/dsh-btw.git",
       "upstreamVersion": "0.4.0",
       "upstreamCommit": "dd2923dca9304ea08f9f33bc5578533d61ec2d42",
-      "revision": 8
+      "revision": 9
     },
     "client": {
       "inject": [
@@ -86,7 +86,6 @@
     "cordis.patch.yml",
     "README.md",
     "README.ko.md",
-    "LOCAL.md",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "docs/compatibility-0.3.0.md",
